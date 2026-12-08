@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-105127-5C80-TavakoliMorelliIncompleteMUBSchmidtBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following bound hold for every choice of the two measurement families and every bipartite state of Schmidt number at most $r$ under the assumptions below?\n\n$$\n\\|Q_m\\|_{\\mathrm{tr}}\\le 1+\\frac{(m-1)r}{d}.\n$$",
+          "title": "Tavakoli–Morelli Conjecture 3 on the Schmidt Number Bound for Incomplete Mutually Unbiased Bases",
+          "value": "For $r>1$ and $m<d+1$, the conjectured threshold is lower than the bound in equation (53). Exceeding it certifies Schmidt number greater than $r$ using only the selected bases on each side."
+        },
+        "zh": {
+          "statement": "在下述假设下，对任意两边的测量基族及任意 Schmidt 数至多为 $r$ 的双体态，以下上界是否成立？\n\n$$\n\\|Q_m\\|_{\\mathrm{tr}}\\le 1+\\frac{(m-1)r}{d}.\n$$",
+          "title": "Tavakoli–Morelli 猜想 3：不完备互无偏基测量的 Schmidt 数判据",
+          "value": "当 $r>1$ 且 $m<d+1$ 时，猜想给出的阈值比式 (53) 更低。只需利用两边所选基的测量数据，若迹范数超出该阈值，即可判定 Schmidt 数大于 $r$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Armin Tavakoli",
+          "Simon Morelli"
+        ],
+        "locator": "arXiv:2402.09972v2, §V.B, p. 7, Conjecture 3, equation (54).",
+        "path": "README.md",
+        "prior_credit": "Armin Tavakoli and Simon Morelli proposed equation (54) as Conjecture 3. Their paper gives the bound in equation (53) for incomplete sets of mutually unbiased bases. TrureTuring’s cited Lean theorem proves equation (54) for every pair of local families in the domain of the conjecture.",
+        "revision": "2e5af5ac4810a4d9d6e7004f37dc8087eb6e8926",
+        "sha256": "3d14ab7e59d336efa91ac412ed5e632695953006c4c68cbba9e930a0d4738e74"
+      },
+      "state": "preparing",
+      "target_digest": "18036c32049de1ebc33e7d95813cc93e40befa8382c65d7d6c5cf33bcbbb0b0e"
+    }
+  }
 }

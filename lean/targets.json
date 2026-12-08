@@ -24,6 +24,30 @@
           "value": "当 $r>1$ 且 $m<d+1$ 时，猜想给出的阈值比式 (53) 更低。只需利用两边所选基的测量数据，若迹范数超出该阈值，即可判定 Schmidt 数大于 $r$。"
         }
       },
+      "review": {
+        "boundary_cases": "m = 1 gives threshold one. r = 1 yields agreement with Eq. (53). The d = 1 case has m = r = 1. The complete case m = d+1 already follows from Result 2.",
+        "correspondence": {
+          "conclusion": "For the full md-by-md table Q_m the trace norm is at most 1+(m−1)r/d.",
+          "correspondence": "Unitary columns represent the local bases. A finite convex ensemble of normalized vectors with coefficient ranks bounded by r represents the allowed states. Kronecker products of column projectors give the individual entries, and the positive matrix square root gives the trace norm.",
+          "definitions": "Equations (2), (7), and (17)–(18) define Schmidt number, mutually unbiased bases, and the table of joint outcome probabilities. The trace norm is the sum of singular values.",
+          "hypotheses": "The local dimensions and basis counts agree. Both parties choose an arbitrary family of 1 ≤ m < d+1 mutually unbiased orthonormal bases. The bipartite state has Schmidt number at most r.",
+          "reviewer": "site-review-f4WUcRNtbRn0bJ7MNyqtlCj75MvGXwnLMATCC54z84E",
+          "scope": "The bound has the entire equal-dimension and equal-count scope of Eq. (54). The formulation for Schmidt number at most r follows from the original at the exact Schmidt number by monotonicity in r, and implies it by taking r equal to that number.",
+          "source_statement": "Tavakoli and Morelli, arXiv:2402.09972v2, §V.B, p. 7, Conjecture 3, Eq. (54)."
+        },
+        "dependencies": "The target imports Mathlib matrix order, continuous functional calculus, Kronecker products and matrix rank. The proof adapter uses the pinned TrureTuring result.",
+        "domains": "Positive natural d, 1 ≤ m ≤ d, 1 ≤ r ≤ d, two arbitrary local families of complex unitary bases, and density operators on C^d tensor C^d represented by their finite Schmidt ensembles.",
+        "evidence": {
+          "audit_sha256": "1396bf7a0d41a2dca604efa34cc909e693d8bddf39c951caa1ad5d74aa972db4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e0bb6827b8ab1b7b2e5aa319495e95836a34e575859814c16629d0b87aaf12cf"
+        },
+        "nonvacuity": "For every positive d, m = 1 is available and a unit product vector has Schmidt number one. The theorem is conditional on the given families for larger m.",
+        "preparer": "site-publication-2e5af5ac4810a4d9d6e7004f37dc8087eb6e8926",
+        "reviewer": "site-review-f4WUcRNtbRn0bJ7MNyqtlCj75MvGXwnLMATCC54z84E",
+        "source_sha256": "3d14ab7e59d336efa91ac412ed5e632695953006c4c68cbba9e930a0d4738e74",
+        "target_digest": "18036c32049de1ebc33e7d95813cc93e40befa8382c65d7d6c5cf33bcbbb0b0e"
+      },
       "source": {
         "authors": [
           "Armin Tavakoli",
@@ -35,7 +59,7 @@
         "revision": "2e5af5ac4810a4d9d6e7004f37dc8087eb6e8926",
         "sha256": "3d14ab7e59d336efa91ac412ed5e632695953006c4c68cbba9e930a0d4738e74"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "18036c32049de1ebc33e7d95813cc93e40befa8382c65d7d6c5cf33bcbbb0b0e"
     }
   }

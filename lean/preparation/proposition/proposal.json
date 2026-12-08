@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$d\\ge 1$, $1\\le m<d+1$, and $1\\le r\\le d$. Both local Hilbert spaces are $\\mathbb C^d$.",
+      "id": "local-dimensions-and-counts",
+      "lean_fragment": "∀ (d m r : ℕ), 1 ≤ d → 1 ≤ m → m ≤ d → 1 ≤ r → r ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose independently two families of $m$ orthonormal bases",
+      "id": "two-local-mub-families",
+      "lean_fragment": "∀ (A B : IncompleteMUBFamily d m) (ρ : IncompleteMUBState d),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a finite convex combination of projectors onto unit vectors of Schmidt rank at most $r$.",
+      "id": "schmidt-number-hypothesis",
+      "lean_fragment": "incompleteMUBSchmidtNumberLE ρ r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "records the joint Born probabilities for all pairs of bases and outcomes.",
+      "id": "full-born-table",
+      "lean_fragment": "Matrix.of fun (l, a) (k, b) =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\|Q_m\\|_{\\mathrm{tr}}\\le 1+\\frac{(m-1)r}{d}.",
+      "id": "trace-norm-upper-bound",
+      "lean_fragment": "1 + ((m : ℝ) - 1) * (r : ℝ) / (d : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-2e5af5ac4810a4d9d6e7004f37dc8087eb6e8926",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement gives the trace-norm upper bound for the complete table from any two admissible local families and any state of Schmidt number at most r.",
+      "credit": "Armin Tavakoli and Simon Morelli proposed Eq. (54) in arXiv:2402.09972v2, §V.B, p. 7. TrureTuring proves it in TavakoliMorelliIncompleteMUB.result at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "An observed trace norm above the threshold certifies Schmidt number greater than r using only the selected mutually unbiased bases. For r > 1 and m < d+1, the threshold improves Eq. (53).",
+      "statement": "Does the following bound hold for every choice of the two measurement families and every bipartite state of Schmidt number at most $r$ under the assumptions below?\n\n$$\n\\|Q_m\\|_{\\mathrm{tr}}\\le 1+\\frac{(m-1)r}{d}.\n$$",
+      "title": "Tavakoli–Morelli Conjecture 3 on the Schmidt Number Bound for Incomplete Mutually Unbiased Bases"
+    },
+    "zh": {
+      "contribution": "Lean 命题对任意两组满足条件的局部基和任意 Schmidt 数至多为 r 的态，给出整个联合概率矩阵的迹范数上界。",
+      "credit": "Armin Tavakoli 和 Simon Morelli 在 arXiv:2402.09972v2 第 7 页 §V.B 提出猜想 3（式 54）。TrureTuring 在固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 的 TavakoliMorelliIncompleteMUB.result 中给出证明。",
+      "motivation": "若所选互无偏基测得的联合概率矩阵的迹范数超过此阈值，则可判定 Schmidt 数大于 r。当 r > 1 且 m < d+1 时，该阈值严于式 (53)。",
+      "statement": "在下述假设下，对任意两边的测量基族及任意 Schmidt 数至多为 $r$ 的双体态，以下上界是否成立？\n\n$$\n\\|Q_m\\|_{\\mathrm{tr}}\\le 1+\\frac{(m-1)r}{d}.\n$$",
+      "title": "Tavakoli–Morelli 猜想 3：不完备互无偏基测量的 Schmidt 数判据"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-105127-5C80-TavakoliMorelliIncompleteMUBSchmidtBound",
+  "review_scope": {
+    "boundary_cases": "m = 1 gives threshold one. r = 1 yields agreement with Eq. (53). The d = 1 case has m = r = 1. The complete case m = d+1 already follows from Result 2.",
+    "correspondence": {
+      "conclusion": "For the full md-by-md table Q_m the trace norm is at most 1+(m−1)r/d.",
+      "correspondence": "Unitary columns represent the local bases. A finite convex ensemble of normalized vectors with coefficient ranks bounded by r represents the allowed states. Kronecker products of column projectors give the individual entries, and the positive matrix square root gives the trace norm.",
+      "definitions": "Equations (2), (7), and (17)–(18) define Schmidt number, mutually unbiased bases, and the table of joint outcome probabilities. The trace norm is the sum of singular values.",
+      "hypotheses": "The local dimensions and basis counts agree. Both parties choose an arbitrary family of 1 ≤ m < d+1 mutually unbiased orthonormal bases. The bipartite state has Schmidt number at most r.",
+      "reviewer": "site-review-f4WUcRNtbRn0bJ7MNyqtlCj75MvGXwnLMATCC54z84E",
+      "scope": "The bound has the entire equal-dimension and equal-count scope of Eq. (54). The formulation for Schmidt number at most r follows from the original at the exact Schmidt number by monotonicity in r, and implies it by taking r equal to that number.",
+      "source_statement": "Tavakoli and Morelli, arXiv:2402.09972v2, §V.B, p. 7, Conjecture 3, Eq. (54)."
+    },
+    "dependencies": "The target imports Mathlib matrix order, continuous functional calculus, Kronecker products and matrix rank. The proof adapter uses the pinned TrureTuring result.",
+    "domains": "Positive natural d, 1 ≤ m ≤ d, 1 ≤ r ≤ d, two arbitrary local families of complex unitary bases, and density operators on C^d tensor C^d represented by their finite Schmidt ensembles.",
+    "nonvacuity": "For every positive d, m = 1 is available and a unit product vector has Schmidt number one. The theorem is conditional on the given families for larger m.",
+    "preparer": "site-publication-2e5af5ac4810a4d9d6e7004f37dc8087eb6e8926",
+    "reviewer": "site-review-f4WUcRNtbRn0bJ7MNyqtlCj75MvGXwnLMATCC54z84E",
+    "source_sha256": "3d14ab7e59d336efa91ac412ed5e632695953006c4c68cbba9e930a0d4738e74",
+    "target_digest": "18036c32049de1ebc33e7d95813cc93e40befa8382c65d7d6c5cf33bcbbb0b0e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Armin Tavakoli",
+      "Simon Morelli"
+    ],
+    "locator": "arXiv:2402.09972v2, §V.B, p. 7, Conjecture 3, equation (54).",
+    "path": "README.md",
+    "prior_credit": "Armin Tavakoli and Simon Morelli proposed equation (54) as Conjecture 3. Their paper gives the bound in equation (53) for incomplete sets of mutually unbiased bases. TrureTuring’s cited Lean theorem proves equation (54) for every pair of local families in the domain of the conjecture.",
+    "revision": "2e5af5ac4810a4d9d6e7004f37dc8087eb6e8926",
+    "sha256": "3d14ab7e59d336efa91ac412ed5e632695953006c4c68cbba9e930a0d4738e74"
+  },
+  "source_digest": "3d14ab7e59d336efa91ac412ed5e632695953006c4c68cbba9e930a0d4738e74",
+  "sources": {
+    "README.md": {
+      "sha256": "3d14ab7e59d336efa91ac412ed5e632695953006c4c68cbba9e930a0d4738e74"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.Matrix.Order\nimport Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs\nimport Mathlib.LinearAlgebra.Matrix.Kronecker\nimport Mathlib.LinearAlgebra.Matrix.Rank\n\nopen scoped BigOperators ComplexOrder MatrixOrder\n\n/-- A family of orthonormal bases given by unitary columns, with squared overlaps\n    equal to 1/d between distinct bases. -/\nabbrev IncompleteMUBFamily (d m : ℕ) :=\n  {U : Fin m → Matrix.unitaryGroup (Fin d) ℂ //\n    ∀ l k, l ≠ k → ∀ a b,\n      ‖((U l).val.conjTranspose * (U k).val) a b‖ ^ 2 = 1 / (d : ℝ)}\n\nabbrev IncompleteMUBState (d : ℕ) := Matrix (Fin d × Fin d) (Fin d × Fin d) ℂ\n\nnoncomputable def incompleteMUBProjector {ι : Type*} (v : ι → ℂ) : Matrix ι ι ℂ :=\n  Matrix.vecMulVec v (star v)\n\n/-- The state is a finite convex combination of unit-vector projectors whose\n    vectors have coefficient matrices of rank at most r. -/\nnoncomputable def incompleteMUBSchmidtNumberLE {d : ℕ}\n    (ρ : IncompleteMUBState d) (r : ℕ) : Prop :=\n  ∃ (N : ℕ) (p : Fin N → ℝ) (u : Fin N → (Fin d × Fin d → ℂ)),\n    (∀ k, 0 ≤ p k) ∧ (∑ k, p k) = 1 ∧\n    (∀ k, (∑ i, ‖u k i‖ ^ 2) = 1) ∧\n    (∀ k, (Matrix.of (fun i j : Fin d => u k (i, j))).rank ≤ r) ∧\n    ρ = ∑ k, (p k : ℂ) • incompleteMUBProjector (u k)\n\nnoncomputable def incompleteMUBEffect {d m : ℕ} (A : IncompleteMUBFamily d m) (l : Fin m) (a : Fin d) :\n    Matrix (Fin d) (Fin d) ℂ :=\n  incompleteMUBProjector (fun i => (A.val l).val i a)\n\n/-- Rows and columns are indexed by a basis and an outcome on the respective sides. -/\nnoncomputable def incompleteMUBCorrelation {d m : ℕ} (ρ : IncompleteMUBState d)\n    (A B : IncompleteMUBFamily d m) :\n    Matrix (Fin m × Fin d) (Fin m × Fin d) ℂ :=\n  Matrix.of fun (l, a) (k, b) =>\n    ((ρ * Matrix.kronecker (incompleteMUBEffect A l a) (incompleteMUBEffect B k b)).trace.re : ℂ)\n\nopen Classical in\nnoncomputable def incompleteMUBTraceNorm {ι : Type*} [Fintype ι]\n    (Q : Matrix ι ι ℂ) : ℝ :=\n  (CFC.sqrt (Q.conjTranspose * Q)).trace.re\n\ndef wishpool_target_prop : Prop :=\n  ∀ (d m r : ℕ), 1 ≤ d → 1 ≤ m → m ≤ d → 1 ≤ r → r ≤ d →\n    ∀ (A B : IncompleteMUBFamily d m) (ρ : IncompleteMUBState d),\n      incompleteMUBSchmidtNumberLE ρ r →\n        incompleteMUBTraceNorm (incompleteMUBCorrelation ρ A B) ≤\n          1 + ((m : ℝ) - 1) * (r : ℝ) / (d : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "18036c32049de1ebc33e7d95813cc93e40befa8382c65d7d6c5cf33bcbbb0b0e"
+  },
+  "target_id": "proposition"
+}

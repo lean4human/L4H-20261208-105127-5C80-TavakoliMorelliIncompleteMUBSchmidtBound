@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "d = 1, m = 1, r = 1 are included when admissible. The complete case m = d+1 agrees with Eq. (53) and is treated by Result 2.",
+      "clause": "local-dimensions-and-counts",
+      "conclusion": "The bound applies uniformly over these counts.",
+      "definitions": "d is the common complex local dimension, m counts the bases per side, and r is the positive Schmidt-number threshold.",
+      "dependencies": "The target uses natural-number inequalities and real arithmetic for the bound.",
+      "hypotheses": "Both local spaces have dimension d. The paper's m < d+1 is equivalent to m ≤ d for natural m, and 1 ≤ r ≤ d covers the possible Schmidt numbers.",
+      "nonvacuity": "One orthonormal basis always exists. Larger m is conditional on actual families of the specified size.",
+      "quantifiers": "The target quantifies over every admissible dimension d, common basis count m, and Schmidt-number threshold r.",
+      "scope_and_credit": "The equal dimension and equal basis count are those of §V.B in the 2024 Tavakoli–Morelli paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m = 1 the cross-basis condition is vacuous and unitarity still gives an orthonormal basis.",
+      "clause": "two-local-mub-families",
+      "conclusion": "Both families supply their own rank-one projectors for the correlation table.",
+      "definitions": "The columns of each complex unitary give an orthonormal basis. Entries of U_l† U_k are the cross-basis inner products.",
+      "dependencies": "Matrix.unitaryGroup and conjugate transpose are supplied by Mathlib.",
+      "hypotheses": "Inside either family, the squared modulus of every cross-basis inner product is 1/d when the basis labels differ.",
+      "nonvacuity": "For m = 1 both sides may choose any unitary basis. The families may also coincide.",
+      "quantifiers": "Every independently chosen pair A and B is allowed.",
+      "scope_and_credit": "Equation (7) gives the overlap condition and §§III.B and V.B describe the separate local families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The weight-sum condition excludes an empty ensemble. At r = 1 the state is separable. At r = d the rank constraint admits every density matrix.",
+      "clause": "schmidt-number-hypothesis",
+      "conclusion": "The decomposition gives a positive semidefinite trace-one operator and captures Schmidt number at most r.",
+      "definitions": "The coefficient matrix of u has entries u(i,j), and its rank equals the Schmidt rank by singular value decomposition. Matrix.vecMulVec u (star u) is the pure-state projector.",
+      "dependencies": "The target uses Mathlib matrix rank and finite sums.",
+      "hypotheses": "Every vector is normalized and has coefficient rank at most r. The state is the sum of the weighted projectors.",
+      "nonvacuity": "A product unit vector with a single weight of one meets the hypothesis at every admissible r.",
+      "quantifiers": "For every state admitting the decomposition there is a finite list of normalized vectors with nonnegative weights summing to one.",
+      "scope_and_credit": "Equation (2) defines the least achievable Schmidt rank threshold. In finite dimension any convex decomposition can be represented by a finite ensemble.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "m = 1 yields a d-by-d joint probability table.",
+      "clause": "full-born-table",
+      "conclusion": "The full md-by-md table is represented by row and column types Fin m × Fin d.",
+      "definitions": "The table entry is the trace of ρ times the Kronecker product of local column projectors. The trace is real for these Hermitian factors.",
+      "dependencies": "The target uses Mathlib matrix trace and Kronecker product.",
+      "hypotheses": "The column effects are the unscaled rank-one projectors of the two local bases.",
+      "nonvacuity": "Every chosen basis on either side supplies exactly d outcomes.",
+      "quantifiers": "Every pair of local basis labels and every pair of local outcome labels contributes an entry.",
+      "scope_and_credit": "Equations (17)–(18) and §V.B define the probabilities. Reordering outcomes only permutes rows and columns, which preserves singular values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m = 1 the threshold is one. At r = 1 the threshold is the separability threshold in Eq. (53).",
+      "clause": "trace-norm-upper-bound",
+      "conclusion": "The trace norm is bounded above by 1+(m−1)r/d.",
+      "definitions": "The real trace of the positive square root of Q†Q equals the sum of singular values.",
+      "dependencies": "Mathlib MatrixOrder and CFC.sqrt supply the trace norm expression. The formal evidence applies pinned TrureTuring theorem TavakoliMorelliIncompleteMUB.result to the same target.",
+      "hypotheses": "d is positive and m is at least one. The state has Schmidt number at most r.",
+      "nonvacuity": "For states of exact Schmidt number s ≤ r, the threshold at s is at most the threshold at r. Taking s = r gives the exact-number statement.",
+      "quantifiers": "The inequality holds for the full table of every admissible state and pair of families.",
+      "scope_and_credit": "Armin Tavakoli and Simon Morelli proposed Eq. (54) as Conjecture 3 on p. 7. The fixed TrureTuring declaration proves it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e0bb6827b8ab1b7b2e5aa319495e95836a34e575859814c16629d0b87aaf12cf",
+  "repository": "lean4human/L4H-20261208-105127-5C80-TavakoliMorelliIncompleteMUBSchmidtBound",
+  "reviewer_operation": "site-review-f4WUcRNtbRn0bJ7MNyqtlCj75MvGXwnLMATCC54z84E",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, both registered readings, and the Lean target express Eq. (54) for every admissible d, m, r and pair of partial MUB families. The decomposition is equivalent to the paper's Schmidt-number condition, and the inequality at a rank threshold is equivalent to the paper's exact-number version by monotonicity. The matrix uses all pairs of local settings and outcomes, with the paper's unscaled effects. Real parts preserve the Born entries since the trace of a product of Hermitian matrices is real. The inequality has the same direction, constants and trace norm as the original conjecture.",
+  "source_digest": "3d14ab7e59d336efa91ac412ed5e632695953006c4c68cbba9e930a0d4738e74",
+  "target_id": "proposition"
+}
